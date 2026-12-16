@@ -2,20 +2,86 @@
 //
 
 #include <iostream>
+#include <string>
+
+
+
+void clear() {
+    std::cout << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n"
+              << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n"
+              << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n"
+              << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n"
+              << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n" << "\n";
+    std::cout << "\033[2J\033[3J\033[H" << std::flush;
+}
+bool checkFieldSize(int playingFieldSize = 10) {
+    if (playingFieldSize >= 8 && playingFieldSize <= 12) return 1;
+
+    return 0;
+}
+
+int parseStrInt(char const *p) {
+    if (*p == '\0')
+        return -1;
+    int result = 0;
+    while (*p) {
+        if (*p < '0' || *p > '9')
+            return -2;
+        result = result * 10 + (*p - '0');
+        ++p;
+    }
+    return result;
+}
+
+
+void setFieldSize(int& playingFieldSize) {
+    const int maxUserInputSize = 3;
+    char UserInput[maxUserInputSize];
+    while (true) {
+        std::cout << "Enter the playing field size (Must be between 8 and 12)" << "\n" << "Leave blank for default size of 10:" << "\n";
+        std::cin.getline(UserInput, maxUserInputSize);
+        if (std::cin.fail()) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            clear();
+            std::cout << "Please enter a shorter input!" << "\n" << "\n";
+            continue;
+        }
+        playingFieldSize = parseStrInt(UserInput);
+
+
+        if (playingFieldSize == -1) {
+            playingFieldSize = 10;
+        }
+        else if (playingFieldSize == -2) {
+            clear();
+            std::cout << "Please enter a valid number!" << "\n" << "\n";
+            continue;
+        }
+        if (!checkFieldSize(playingFieldSize)) {
+            clear();
+            continue;
+
+        }
+        break;
+    }
+}
+
+
+
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    int playingFieldSize;
+
+    setFieldSize(playingFieldSize);
+
+
+
+    
+
+
+
     //test
+    std::cout << playingFieldSize;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
